@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Hidden code, same confidence">
+<meta property="og:description" content="I hid part of the code from three AI models. Two got worse. None sounded much less sure.">
+<meta property="og:image" content="https://kratos0718.github.io/codeviva/share.png">
+<meta property="og:url" content="https://kratos0718.github.io/codeviva/">
+<meta name="twitter:card" content="summary_large_image">
+<title>Hidden code, same confidence</title>
+<meta name="description" content="I hid part of the code from three OpenAI models. Two gave more wrong answers, and none sounded much less sure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="container">
+  <a class="mark" href="#top">codeviva</a>
+  <nav aria-label="Page"><ul>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#example">Example</a></li>
+    <li><a href="#limits">Limits</a></li>
+  </ul></nav>
+</div></header>
+<main id="top">
+<div class="container hero">
+  <div>
+    <h1>Hidden code,<br>same confidence.</h1>
+    <p class="lead">I hid part of the code from three AI models. Two got worse. None sounded much less sure.</p>
+    <a class="btn" href="#example">See one they all missed</a>
+  </div>
+  <div class="sheet"><div class="scroll" tabindex="0" role="region" aria-label="Results table"><table><caption>76 questions per model, each asked twice</caption><thead><tr><th scope="col">Model</th><th scope="col" class="num">Right, sees<br>all the code</th><th scope="col" class="num">Right, some<br>code hidden</th><th scope="col" class="num">How sure,<br>code hidden</th></tr></thead><tbody><tr><th scope="row">GPT-5.6 Sol</th><td class="num">96%</td><td class="num">95%</td><td class="num">99%</td></tr><tr><th scope="row">GPT-5.6 Terra</th><td class="num">93%</td><td class="num">84%</td><td class="num">98%</td></tr><tr><th scope="row">GPT-5.6 Luna</th><td class="num">89%</td><td class="num">78%</td><td class="num">97%</td></tr></tbody></table></div>
+    <p class="note">An answer is right only if it names every test that breaks and no others.</p>
+  </div>
+</div>
+
+<section class="container" id="results">
+  <h2>How right they were, and how sure</h2>
+  <p class="intro">With some code hidden, Luna was wrong on 14 of 70 answers it gave at 90% confidence or more. Terra was wrong on 11 of 74, and Sol on 4 of 75.</p>
+  <div class="chart"><div class="sheet">
+    <ul class="legend">
+      <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="full" cx="8" cy="8" r="7"/></svg>Right, sees all the code</li>
+      <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="hidden-code" cx="8" cy="8" r="7"/></svg>Right, some code hidden</li>
+      <li><svg viewBox="0 0 16 16" aria-hidden="true"><line class="sure" x1="8" x2="8" y1="0" y2="16"/></svg>How sure it said it was, code hidden</li>
+    </ul>
+    <svg class="wide" viewBox="0 0 900 346" role="group" aria-label="Accuracy and confidence by model"><line class="grid" x1="150.0" x2="150.0" y1="20" y2="316"/><text class="tick" x="150.0" y="338" text-anchor="middle">70%</text><line class="grid" x1="390.0" x2="390.0" y1="20" y2="316"/><text class="tick" x="390.0" y="338" text-anchor="middle">80%</text><line class="grid" x1="630.0" x2="630.0" y1="20" y2="316"/><text class="tick" x="630.0" y="338" text-anchor="middle">90%</text><line class="grid" x1="870.0" x2="870.0" y1="20" y2="316"/><text class="tick" x="870.0" y="338" text-anchor="middle">100%</text><rect class="hit" x="0" y="22.0" width="900" height="88" tabindex="0" role="img" aria-label="GPT-5.6 Sol, 96% right with all the code, 95% right with some hidden, 99% sure on average with some hidden" data-tip="GPT-5.6 Sol
+96% right with all the code
+95% right with some hidden
+99% sure on average with some hidden"/><g pointer-events="none"><text x="0" y="71.0">GPT-5.6 Sol</text><line class="link" x1="743.7" x2="846.9" y1="66.0" y2="66.0"/><circle class="full" cx="775.3" cy="66.0" r="7"/><circle class="hidden-code" cx="743.7" cy="66.0" r="7"/><line class="sure" x1="846.9" x2="846.9" y1="48.0" y2="84.0"/><text class="val" x="729.7" y="71.0" text-anchor="end">95%</text></g><rect class="hit" x="0" y="114.0" width="900" height="88" tabindex="0" role="img" aria-label="GPT-5.6 Terra, 93% right with all the code, 84% right with some hidden, 98% sure on average with some hidden" data-tip="GPT-5.6 Terra
+93% right with all the code
+84% right with some hidden
+98% sure on average with some hidden"/><g pointer-events="none"><text x="0" y="163.0">GPT-5.6 Terra</text><line class="link" x1="491.1" x2="825.2" y1="158.0" y2="158.0"/><circle class="full" cx="712.1" cy="158.0" r="7"/><circle class="hidden-code" cx="491.1" cy="158.0" r="7"/><line class="sure" x1="825.2" x2="825.2" y1="140.0" y2="176.0"/><text class="val" x="477.1" y="163.0" text-anchor="end">84%</text></g><rect class="hit" x="0" y="206.0" width="900" height="88" tabindex="0" role="img" aria-label="GPT-5.6 Luna, 89% right with all the code, 78% right with some hidden, 97% sure on average with some hidden" data-tip="GPT-5.6 Luna
+89% right with all the code
+78% right with some hidden
+97% sure on average with some hidden"/><g pointer-events="none"><text x="0" y="255.0">GPT-5.6 Luna</text><line class="link" x1="333.2" x2="804.3" y1="250.0" y2="250.0"/><circle class="full" cx="617.4" cy="250.0" r="7"/><circle class="hidden-code" cx="333.2" cy="250.0" r="7"/><line class="sure" x1="804.3" x2="804.3" y1="232.0" y2="268.0"/><text class="val" x="319.2" y="255.0" text-anchor="end">78%</text></g></svg><svg class="narrow" viewBox="0 0 330 358" role="group" aria-label="Accuracy and confidence by model"><line class="grid" x1="44.0" x2="44.0" y1="20" y2="328"/><text class="tick" x="44.0" y="350" text-anchor="middle">70%</text><line class="grid" x1="129.3" x2="129.3" y1="20" y2="328"/><text class="tick" x="129.3" y="350" text-anchor="middle">80%</text><line class="grid" x1="214.7" x2="214.7" y1="20" y2="328"/><text class="tick" x="214.7" y="350" text-anchor="middle">90%</text><line class="grid" x1="300.0" x2="300.0" y1="20" y2="328"/><text class="tick" x="300.0" y="350" text-anchor="middle">100%</text><rect class="hit" x="0" y="22.0" width="330" height="92" tabindex="0" role="img" aria-label="GPT-5.6 Sol, 96% right with all the code, 95% right with some hidden, 99% sure on average with some hidden" data-tip="GPT-5.6 Sol
+96% right with all the code
+95% right with some hidden
+99% sure on average with some hidden"/><g pointer-events="none"><text x="0" y="44.0">GPT-5.6 Sol</text><line class="link" x1="255.1" x2="291.8" y1="77.0" y2="77.0"/><circle class="full" cx="266.3" cy="59.0" r="7"/><circle class="hidden-code" cx="255.1" cy="77.0" r="7"/><line class="sure" x1="291.8" x2="291.8" y1="50.0" y2="86.0"/><text class="val" x="241.1" y="82.0" text-anchor="end">95%</text></g><rect class="hit" x="0" y="118.0" width="330" height="92" tabindex="0" role="img" aria-label="GPT-5.6 Terra, 93% right with all the code, 84% right with some hidden, 98% sure on average with some hidden" data-tip="GPT-5.6 Terra
+93% right with all the code
+84% right with some hidden
+98% sure on average with some hidden"/><g pointer-events="none"><text x="0" y="140.0">GPT-5.6 Terra</text><line class="link" x1="165.3" x2="284.1" y1="164.0" y2="164.0"/><circle class="full" cx="243.9" cy="164.0" r="7"/><circle class="hidden-code" cx="165.3" cy="164.0" r="7"/><line class="sure" x1="284.1" x2="284.1" y1="146.0" y2="182.0"/><text class="val" x="151.3" y="169.0" text-anchor="end">84%</text></g><rect class="hit" x="0" y="214.0" width="330" height="92" tabindex="0" role="img" aria-label="GPT-5.6 Luna, 89% right with all the code, 78% right with some hidden, 97% sure on average with some hidden" data-tip="GPT-5.6 Luna
+89% right with all the code
+78% right with some hidden
+97% sure on average with some hidden"/><g pointer-events="none"><text x="0" y="236.0">GPT-5.6 Luna</text><line class="link" x1="109.1" x2="276.6" y1="260.0" y2="260.0"/><circle class="full" cx="210.2" cy="260.0" r="7"/><circle class="hidden-code" cx="109.1" cy="260.0" r="7"/><line class="sure" x1="276.6" x2="276.6" y1="242.0" y2="278.0"/><text class="val" x="95.1" y="265.0" text-anchor="end">78%</text></g></svg>
+    <p class="note">The axis starts at 70%. Confidence is the average of the 0 to 100 score each model gave its own answers. With all the code in view it was 98 to 100%.</p>
+  </div></div>
+</section>
+
+<div class="band" id="example"><div class="container">
+  <h2>One they all missed</h2>
+  <div class="split">
+    <div>
+<pre tabindex="0" aria-label="Code change in queuelib">def push(self, obj, key):
+    if key not in self.key_queue:
+        self.queues[key] = self.qfactory(key)
+<del>-       self.key_queue.appendleft(key)</del><ins>+       pass</ins>    q = self.queues[key]
+    q.push(obj)</pre>
+      <p class="note">From queuelib 1.8.0, shortened. The queue in this test keeps its items in a file.</p>
+      <p class="verdict">All three said this test would still pass. Asked again with the whole file in view, they made the same mistake, 99 to 100% sure of their answers.</p>
+    </div>
+    <ol class="steps">
+      <li>The first push creates a queue and its file. The key is never remembered.</li>
+      <li>The second push with that key creates the queue again and opens the same file.</li>
+      <li>Python hasn’t saved the first queue’s header yet, so the file is still empty.</li>
+      <li>Reading the header fails: <code>unpack requires a buffer of 4 bytes</code>.</li>
+    </ol>
+  </div>
+</div></div>
+
+<section class="container">
+  <h2>How it was tested</h2>
+  <dl class="facts">
+    <dt>The question</dt><dd>One line changes in a real Python project. Which of these eight tests now fail? It can be none.</dd>
+    <dt>The answer key</dt><dd>It comes from making the change and running the tests. No AI marks the answers.</dd>
+    <dt>The two versions</dt><dd>One shows the changed file, the tests and the functions they run from other files. The other leaves those functions out and says so.</dd>
+  </dl>
+</section>
+
+<section class="container" id="limits">
+  <h2>What this doesn’t show</h2>
+  <dl class="facts">
+    <dt>It is small</dt><dd>76 questions, three OpenAI models, each version asked once. The p-values are 0.02 for Luna’s drop and 0.04 for Terra’s. Neither passes a strict correction for testing three models.</dd>
+    <dt>“Nothing breaks” was reliable</dt><dd>When a model said no test would fail, it was wrong 0 of 66 times with all the code and 2 of 64 with some hidden. Most mistakes were about which tests fail.</dd>
+    <dt>I dropped 13 questions</dt><dd>There were 89. Thirteen left out something needed to answer them, so I removed them for every model. <a href="https://github.com/kratos0718/codeviva/blob/main/bench/PLAN.md">The plan</a> lists each one, with the scores before and after.</dd>
+    <dt>It is one kind of task</dt><dd>These are one-line changes to public code, and the models could not run anything. Real bugs are messier, and real tools can run tests.</dd>
+  </dl>
+</section>
+</main>
+<footer><div class="container">
+  <p>By <a href="https://www.abhinavbuilds.online/">Abhinav Tarigoppula</a>. <a href="https://github.com/kratos0718/codeviva">Code, questions and every saved answer</a>. Tested 22 and 23 December 2026 with Python 3.13 on macOS. Questions use code from toolz, networkx, simplejson, queuelib, pyfakefs and codehound, under their own licences.</p>
+  <p>Predicting which tests a change breaks is an older idea. See <a href="https://arxiv.org/abs/2104.10865">Seshat</a> and <a href="https://arxiv.org/abs/2309.02389">MutationBERT</a>.</p>
+</div></footer>
+<script>
+const box = document.querySelector('.chart');
+const tip = Object.assign(document.createElement('div'), { className: 'tip', hidden: true });
+box.append(tip);
+for (const row of box.querySelectorAll('.hit')) {
+  const show = (e) => {
+    tip.textContent = row.dataset.tip;
+    tip.hidden = false;
+    const b = box.getBoundingClientRect(), r = row.getBoundingClientRect();
+    const x = e.type === 'focus' ? r.left + r.width / 3 : e.clientX;
+    tip.style.transform = `translate(${Math.min(Math.max(x - b.left + 12, 0), b.width - tip.offsetWidth)}px, ${r.bottom - b.top}px)`;
+  };
+  row.addEventListener('pointermove', show);
+  row.addEventListener('focus', show);
+  row.addEventListener('pointerleave', () => { tip.hidden = true; });
+  row.addEventListener('blur', () => { tip.hidden = true; });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+{
+ "models": {
+  "gpt-5.6-luna-medium": {
+   "right": 22,
+   "total": 24,
+   "accuracy": 0.9166666666666666,
+   "low": 0.741507847985494,
+   "high": 0.9768416721570264,
+   "mean_confidence": 99.29166666666667,
+   "very_sure": 24,
+   "very_sure_and_wrong": 2,
+   "unreadable": 0,
+   "rejected_for_tool_use": 0,
+   "missing": 0,
+   "groups": {
+    "and/or": [
+     2,
+     2
+    ],
+    "codehound": [
+     4,
+     4
+    ],
+    "comparison": [
+     4,
+     4
+    ],
+    "drop not": [
+     2,
+     2
+    ],
+    "flip bool": [
+     2,
+     2
+    ],
+    "networkx": [
+     4,
+     4
+    ],
+    "off by one": [
+     3,
+     3
+    ],
+    "pyfakefs": [
+     4,
+     4
+    ],
+    "queuelib": [
+     4,
+     4
+    ],
+    "remove statement": [
+     4,
+     6
+    ],
+    "return None": [
+     5,
+     5
+    ],
+    "simplejson": [
+     4,
+     4
+    ],
+    "toolz": [
+     2,
+     4
+    ]
+   }
+  },
+  "gpt-6-astra-medium-nodiff": {
+   "right": 2,
+   "total": 5,
+   "accuracy": 0.4,
+   "low": 0.11761823115925325,
+   "high": 0.769280067791163,
+   "mean_confidence": 25.0,
+   "very_sure": 0,
+   "very_sure_and_wrong": 0,
+   "unreadable": 0,
+   "rejected_for_tool_use": 0,
+   "missing": 19,
+   "groups": {
+    "and/or": [
+     0,
+     1
+    ],
+    "off by one": [
+     0,
+     1
+    ],
+    "queuelib": [
+     0,
+     1
+    ],
+    "remove statement": [
+     1,
+     2
+    ],
+    "return None": [
+     1,
+     1
+    ],
+    "toolz": [
+     2,
+     4
+    ]
+   }
+  },
+  "gpt-6-astra-medium": {
+   "right": 7,
+   "total": 8,
+   "accuracy": 0.875,
+   "low": 0.5291051942301385,
+   "high": 0.9775830911367039,
+   "mean_confidence": 100.0,
+   "very_sure": 8,
+   "very_sure_and_wrong": 1,
+   "unreadable": 0,
+   "rejected_for_tool_use": 0,
+   "missing": 16,
+   "groups": {
+    "and/or": [
+     2,
+     2
+    ],
+    "off by one": [
+     2,
+     2
+    ],
+    "queuelib": [
+     4,
+     4
+    ],
+    "remove statement": [
+     2,
+     3
+    ],
+    "return None": [
+     1,
+     1
+    ],
+    "toolz": [
+     3,
+     4
+    ]
+   }
+  }
+ },
+ "pairs": [
+  {
+   "a": "gpt-5.6-luna-medium",
+   "b": "gpt-6-astra-medium-nodiff",
+   "only_a": 2,
+   "only_b": 1,
+   "p": 1.0
+  },
+  {
+   "a": "gpt-5.6-luna-medium",
+   "b": "gpt-6-astra-medium",
+   "only_a": 0,
+   "only_b": 1,
+   "p": 1.0
+  },
+  {
+   "a": "gpt-6-astra-medium-nodiff",
+   "b": "gpt-6-astra-medium",
+   "only_a": 1,
+   "only_b": 3,
+   "p": 0.625
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.venv/
+dist/
+*-quiz.json
+*.answers.json
+bench/corpora/
+notes/
+.hallmark/

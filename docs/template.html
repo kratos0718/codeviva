@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Hidden code, same confidence">
+<meta property="og:description" content="I hid part of the code from three AI models. Two got worse. None sounded much less sure.">
+<meta property="og:image" content="https://kratos0718.github.io/codeviva/share.png">
+<meta property="og:url" content="https://kratos0718.github.io/codeviva/">
+<meta name="twitter:card" content="summary_large_image">
+<title>Hidden code, same confidence</title>
+<meta name="description" content="I hid part of the code from three OpenAI models. Two gave more wrong answers, and none sounded much less sure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="container">
+  <a class="mark" href="#top">codeviva</a>
+  <nav aria-label="Page"><ul>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#example">Example</a></li>
+    <li><a href="#limits">Limits</a></li>
+  </ul></nav>
+</div></header>
+<main id="top">
+<div class="container hero">
+  <div>
+    <h1>Hidden code,<br>same confidence.</h1>
+    <p class="lead">I hid part of the code from three AI models. Two got worse. None sounded much less sure.</p>
+    <a class="btn" href="#example">See one they all missed</a>
+  </div>
+  <div class="sheet"><div class="scroll" tabindex="0" role="region" aria-label="Results table">{{TABLE}}</div>
+    <p class="note">An answer is right only if it names every test that breaks and no others.</p>
+  </div>
+</div>
+
+<section class="container" id="results">
+  <h2>How right they were, and how sure</h2>
+  <p class="intro">With some code hidden, Luna was wrong on {{LUNA_PART_SURE_WRONG}} answers it gave at 90% confidence or more. Terra was wrong on {{TERRA_PART_SURE_WRONG}}, and Sol on {{SOL_PART_SURE_WRONG}}.</p>
+  <div class="chart"><div class="sheet">
+    <ul class="legend">
+      <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="full" cx="8" cy="8" r="7"/></svg>Right, sees all the code</li>
+      <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="hidden-code" cx="8" cy="8" r="7"/></svg>Right, some code hidden</li>
+      <li><svg viewBox="0 0 16 16" aria-hidden="true"><line class="sure" x1="8" x2="8" y1="0" y2="16"/></svg>How sure it said it was, code hidden</li>
+    </ul>
+    {{CHART}}
+    <p class="note">The axis starts at 70%. Confidence is the average of the 0 to 100 score each model gave its own answers. With all the code in view it was {{FULL_CONFIDENCE}}.</p>
+  </div></div>
+</section>
+
+<div class="band" id="example"><div class="container">
+  <h2>One they all missed</h2>
+  <div class="split">
+    <div>
+<pre tabindex="0" aria-label="Code change in queuelib">def push(self, obj, key):
+    if key not in self.key_queue:
+        self.queues[key] = self.qfactory(key)
+<del>-       self.key_queue.appendleft(key)</del><ins>+       pass</ins>    q = self.queues[key]
+    q.push(obj)</pre>
+      <p class="note">From queuelib 1.8.0, shortened. The queue in this test keeps its items in a file.</p>
+      <p class="verdict">All three said this test would still pass. Asked again with the whole file in view, they made the same mistake, {{EXAMPLE_SURE}} sure of their answers.</p>
+    </div>
+    <ol class="steps">
+      <li>The first push creates a queue and its file. The key is never remembered.</li>
+      <li>The second push with that key creates the queue again and opens the same file.</li>
+      <li>Python hasn’t saved the first queue’s header yet, so the file is still empty.</li>
+      <li>Reading the header fails: <code>unpack requires a buffer of 4 bytes</code>.</li>
+    </ol>
+  </div>
+</div></div>
+
+<section class="container">
+  <h2>How it was tested</h2>
+  <dl class="facts">
+    <dt>The question</dt><dd>One line changes in a real Python project. Which of these eight tests now fail? It can be none.</dd>
+    <dt>The answer key</dt><dd>It comes from making the change and running the tests. No AI marks the answers.</dd>
+    <dt>The two versions</dt><dd>One shows the changed file, the tests and the functions they run from other files. The other leaves those functions out and says so.</dd>
+  </dl>
+</section>
+
+<section class="container" id="limits">
+  <h2>What this doesn’t show</h2>
+  <dl class="facts">
+    <dt>It is small</dt><dd>{{N}} questions, three OpenAI models, each version asked once. The p-values are {{P_LUNA}} for Luna’s drop and {{P_TERRA}} for Terra’s. Neither passes a strict correction for testing three models.</dd>
+    <dt>“Nothing breaks” was reliable</dt><dd>When a model said no test would fail, it was wrong {{SAFE_FULL}} times with all the code and {{SAFE_PART}} with some hidden. Most mistakes were about which tests fail.</dd>
+    <dt>I dropped 13 questions</dt><dd>There were 89. Thirteen left out something needed to answer them, so I removed them for every model. <a href="https://github.com/kratos0718/codeviva/blob/main/bench/PLAN.md">The plan</a> lists each one, with the scores before and after.</dd>
+    <dt>It is one kind of task</dt><dd>These are one-line changes to public code, and the models could not run anything. Real bugs are messier, and real tools can run tests.</dd>
+  </dl>
+</section>
+</main>
+<footer><div class="container">
+  <p>By <a href="https://www.abhinavbuilds.online/">Abhinav Tarigoppula</a>. <a href="https://github.com/kratos0718/codeviva">Code, questions and every saved answer</a>. Tested 22 and 23 December 2026 with Python 3.13 on macOS. Questions use code from toolz, networkx, simplejson, queuelib, pyfakefs and codehound, under their own licences.</p>
+  <p>Predicting which tests a change breaks is an older idea. See <a href="https://arxiv.org/abs/2104.10865">Seshat</a> and <a href="https://arxiv.org/abs/2309.02389">MutationBERT</a>.</p>
+</div></footer>
+<script>
+const box = document.querySelector('.chart');
+const tip = Object.assign(document.createElement('div'), { className: 'tip', hidden: true });
+box.append(tip);
+for (const row of box.querySelectorAll('.hit')) {
+  const show = (e) => {
+    tip.textContent = row.dataset.tip;
+    tip.hidden = false;
+    const b = box.getBoundingClientRect(), r = row.getBoundingClientRect();
+    const x = e.type === 'focus' ? r.left + r.width / 3 : e.clientX;
+    tip.style.transform = `translate(${Math.min(Math.max(x - b.left + 12, 0), b.width - tip.offsetWidth)}px, ${r.bottom - b.top}px)`;
+  };
+  row.addEventListener('pointermove', show);
+  row.addEventListener('focus', show);
+  row.addEventListener('pointerleave', () => { tip.hidden = true; });
+  row.addEventListener('blur', () => { tip.hidden = true; });
+}
+</script>
+</body>
+</html>

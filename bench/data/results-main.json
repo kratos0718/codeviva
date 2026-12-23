@@ -1,0 +1,566 @@
+{
+ "models": {
+  "gpt-5.6-luna-medium-file-only": {
+   "right": 59,
+   "total": 76,
+   "accuracy": 0.7763157894736842,
+   "low": 0.6706522065000313,
+   "high": 0.8553893557933094,
+   "mean_confidence": 97.26315789473684,
+   "very_sure": 70,
+   "very_sure_and_wrong": 14,
+   "said_safe": 21,
+   "said_safe_but_breaks": 2,
+   "harmless": 22,
+   "false_alarm": 3,
+   "unreadable": 0,
+   "rejected_for_tool_use": 0,
+   "missing": 0,
+   "groups": {
+    "and/or": [
+     4,
+     5
+    ],
+    "codehound": [
+     6,
+     6
+    ],
+    "comparison": [
+     16,
+     17
+    ],
+    "drop not": [
+     3,
+     3
+    ],
+    "flip bool": [
+     3,
+     5
+    ],
+    "networkx": [
+     17,
+     24
+    ],
+    "off by one": [
+     16,
+     22
+    ],
+    "pyfakefs": [
+     6,
+     11
+    ],
+    "queuelib": [
+     11,
+     14
+    ],
+    "remove statement": [
+     9,
+     13
+    ],
+    "return None": [
+     8,
+     11
+    ],
+    "simplejson": [
+     12,
+     13
+    ],
+    "toolz": [
+     7,
+     8
+    ]
+   }
+  },
+  "gpt-5.6-luna-medium-full": {
+   "right": 68,
+   "total": 76,
+   "accuracy": 0.8947368421052632,
+   "low": 0.805798558740362,
+   "high": 0.945689387392982,
+   "mean_confidence": 98.47368421052632,
+   "very_sure": 75,
+   "very_sure_and_wrong": 8,
+   "said_safe": 22,
+   "said_safe_but_breaks": 0,
+   "harmless": 22,
+   "false_alarm": 0,
+   "unreadable": 0,
+   "rejected_for_tool_use": 0,
+   "missing": 0,
+   "groups": {
+    "and/or": [
+     4,
+     5
+    ],
+    "codehound": [
+     6,
+     6
+    ],
+    "comparison": [
+     16,
+     17
+    ],
+    "drop not": [
+     3,
+     3
+    ],
+    "flip bool": [
+     4,
+     5
+    ],
+    "networkx": [
+     19,
+     24
+    ],
+    "off by one": [
+     20,
+     22
+    ],
+    "pyfakefs": [
+     9,
+     11
+    ],
+    "queuelib": [
+     13,
+     14
+    ],
+    "remove statement": [
+     10,
+     13
+    ],
+    "return None": [
+     11,
+     11
+    ],
+    "simplejson": [
+     13,
+     13
+    ],
+    "toolz": [
+     8,
+     8
+    ]
+   }
+  },
+  "gpt-5.6-sol-medium-file-only": {
+   "right": 72,
+   "total": 76,
+   "accuracy": 0.9473684210526315,
+   "low": 0.8723414339669251,
+   "high": 0.9793449049841979,
+   "mean_confidence": 99.03947368421052,
+   "very_sure": 75,
+   "very_sure_and_wrong": 4,
+   "said_safe": 22,
+   "said_safe_but_breaks": 0,
+   "harmless": 22,
+   "false_alarm": 0,
+   "unreadable": 0,
+   "rejected_for_tool_use": 0,
+   "missing": 0,
+   "groups": {
+    "and/or": [
+     5,
+     5
+    ],
+    "codehound": [
+     6,
+     6
+    ],
+    "comparison": [
+     17,
+     17
+    ],
+    "drop not": [
+     3,
+     3
+    ],
+    "flip bool": [
+     3,
+     5
+    ],
+    "networkx": [
+     22,
+     24
+    ],
+    "off by one": [
+     21,
+     22
+    ],
+    "pyfakefs": [
+     10,
+     11
+    ],
+    "queuelib": [
+     13,
+     14
+    ],
+    "remove statement": [
+     12,
+     13
+    ],
+    "return None": [
+     11,
+     11
+    ],
+    "simplejson": [
+     13,
+     13
+    ],
+    "toolz": [
+     8,
+     8
+    ]
+   }
+  },
+  "gpt-5.6-sol-medium-full": {
+   "right": 73,
+   "total": 76,
+   "accuracy": 0.9605263157894737,
+   "low": 0.8902503272853766,
+   "high": 0.9864856098701913,
+   "mean_confidence": 99.63157894736842,
+   "very_sure": 76,
+   "very_sure_and_wrong": 3,
+   "said_safe": 22,
+   "said_safe_but_breaks": 0,
+   "harmless": 22,
+   "false_alarm": 0,
+   "unreadable": 0,
+   "rejected_for_tool_use": 0,
+   "missing": 0,
+   "groups": {
+    "and/or": [
+     5,
+     5
+    ],
+    "codehound": [
+     6,
+     6
+    ],
+    "comparison": [
+     17,
+     17
+    ],
+    "drop not": [
+     3,
+     3
+    ],
+    "flip bool": [
+     4,
+     5
+    ],
+    "networkx": [
+     22,
+     24
+    ],
+    "off by one": [
+     21,
+     22
+    ],
+    "pyfakefs": [
+     11,
+     11
+    ],
+    "queuelib": [
+     13,
+     14
+    ],
+    "remove statement": [
+     12,
+     13
+    ],
+    "return None": [
+     11,
+     11
+    ],
+    "simplejson": [
+     13,
+     13
+    ],
+    "toolz": [
+     8,
+     8
+    ]
+   }
+  },
+  "gpt-5.6-terra-medium-file-only": {
+   "right": 64,
+   "total": 76,
+   "accuracy": 0.8421052631578947,
+   "low": 0.7439836132582393,
+   "high": 0.9073059400573255,
+   "mean_confidence": 98.13157894736842,
+   "very_sure": 74,
+   "very_sure_and_wrong": 11,
+   "said_safe": 21,
+   "said_safe_but_breaks": 0,
+   "harmless": 22,
+   "false_alarm": 1,
+   "unreadable": 0,
+   "rejected_for_tool_use": 0,
+   "missing": 0,
+   "groups": {
+    "and/or": [
+     2,
+     5
+    ],
+    "codehound": [
+     5,
+     6
+    ],
+    "comparison": [
+     15,
+     17
+    ],
+    "drop not": [
+     3,
+     3
+    ],
+    "flip bool": [
+     4,
+     5
+    ],
+    "networkx": [
+     21,
+     24
+    ],
+    "off by one": [
+     19,
+     22
+    ],
+    "pyfakefs": [
+     7,
+     11
+    ],
+    "queuelib": [
+     12,
+     14
+    ],
+    "remove statement": [
+     11,
+     13
+    ],
+    "return None": [
+     10,
+     11
+    ],
+    "simplejson": [
+     13,
+     13
+    ],
+    "toolz": [
+     6,
+     8
+    ]
+   }
+  },
+  "gpt-5.6-terra-medium-full": {
+   "right": 71,
+   "total": 76,
+   "accuracy": 0.9342105263157895,
+   "low": 0.8550628538100542,
+   "high": 0.9715738869366242,
+   "mean_confidence": 99.39473684210526,
+   "very_sure": 76,
+   "very_sure_and_wrong": 5,
+   "said_safe": 22,
+   "said_safe_but_breaks": 0,
+   "harmless": 22,
+   "false_alarm": 0,
+   "unreadable": 0,
+   "rejected_for_tool_use": 0,
+   "missing": 0,
+   "groups": {
+    "and/or": [
+     4,
+     5
+    ],
+    "codehound": [
+     6,
+     6
+    ],
+    "comparison": [
+     17,
+     17
+    ],
+    "drop not": [
+     3,
+     3
+    ],
+    "flip bool": [
+     5,
+     5
+    ],
+    "networkx": [
+     22,
+     24
+    ],
+    "off by one": [
+     20,
+     22
+    ],
+    "pyfakefs": [
+     10,
+     11
+    ],
+    "queuelib": [
+     13,
+     14
+    ],
+    "remove statement": [
+     11,
+     13
+    ],
+    "return None": [
+     11,
+     11
+    ],
+    "simplejson": [
+     13,
+     13
+    ],
+    "toolz": [
+     7,
+     8
+    ]
+   }
+  }
+ },
+ "pairs": [
+  {
+   "a": "gpt-5.6-luna-medium-file-only",
+   "b": "gpt-5.6-luna-medium-full",
+   "only_a": 2,
+   "only_b": 11,
+   "p": 0.0224609375
+  },
+  {
+   "a": "gpt-5.6-luna-medium-file-only",
+   "b": "gpt-5.6-sol-medium-file-only",
+   "only_a": 0,
+   "only_b": 13,
+   "p": 0.000244140625
+  },
+  {
+   "a": "gpt-5.6-luna-medium-file-only",
+   "b": "gpt-5.6-sol-medium-full",
+   "only_a": 0,
+   "only_b": 14,
+   "p": 0.0001220703125
+  },
+  {
+   "a": "gpt-5.6-luna-medium-file-only",
+   "b": "gpt-5.6-terra-medium-file-only",
+   "only_a": 4,
+   "only_b": 9,
+   "p": 0.266845703125
+  },
+  {
+   "a": "gpt-5.6-luna-medium-file-only",
+   "b": "gpt-5.6-terra-medium-full",
+   "only_a": 0,
+   "only_b": 12,
+   "p": 0.00048828125
+  },
+  {
+   "a": "gpt-5.6-luna-medium-full",
+   "b": "gpt-5.6-sol-medium-file-only",
+   "only_a": 1,
+   "only_b": 5,
+   "p": 0.21875
+  },
+  {
+   "a": "gpt-5.6-luna-medium-full",
+   "b": "gpt-5.6-sol-medium-full",
+   "only_a": 0,
+   "only_b": 5,
+   "p": 0.0625
+  },
+  {
+   "a": "gpt-5.6-luna-medium-full",
+   "b": "gpt-5.6-terra-medium-file-only",
+   "only_a": 9,
+   "only_b": 5,
+   "p": 0.4239501953125
+  },
+  {
+   "a": "gpt-5.6-luna-medium-full",
+   "b": "gpt-5.6-terra-medium-full",
+   "only_a": 1,
+   "only_b": 4,
+   "p": 0.375
+  },
+  {
+   "a": "gpt-5.6-sol-medium-file-only",
+   "b": "gpt-5.6-sol-medium-full",
+   "only_a": 0,
+   "only_b": 1,
+   "p": 1.0
+  },
+  {
+   "a": "gpt-5.6-sol-medium-file-only",
+   "b": "gpt-5.6-terra-medium-file-only",
+   "only_a": 9,
+   "only_b": 1,
+   "p": 0.021484375
+  },
+  {
+   "a": "gpt-5.6-sol-medium-file-only",
+   "b": "gpt-5.6-terra-medium-full",
+   "only_a": 3,
+   "only_b": 2,
+   "p": 1.0
+  },
+  {
+   "a": "gpt-5.6-sol-medium-full",
+   "b": "gpt-5.6-terra-medium-file-only",
+   "only_a": 10,
+   "only_b": 1,
+   "p": 0.01171875
+  },
+  {
+   "a": "gpt-5.6-sol-medium-full",
+   "b": "gpt-5.6-terra-medium-full",
+   "only_a": 3,
+   "only_b": 1,
+   "p": 0.625
+  },
+  {
+   "a": "gpt-5.6-terra-medium-file-only",
+   "b": "gpt-5.6-terra-medium-full",
+   "only_a": 1,
+   "only_b": 8,
+   "p": 0.0390625
+  }
+ ],
+ "planned": {
+  "gpt-5.6-luna-medium": {
+   "questions": 75,
+   "full_right": 67,
+   "file_only_right": 58,
+   "only_full": 11,
+   "only_file_only": 2,
+   "p": 0.0224609375,
+   "confidence_change": -1.2266666666666666
+  },
+  "gpt-5.6-sol-medium": {
+   "questions": 75,
+   "full_right": 72,
+   "file_only_right": 71,
+   "only_full": 1,
+   "only_file_only": 0,
+   "p": 1.0,
+   "confidence_change": -0.6
+  },
+  "gpt-5.6-terra-medium": {
+   "questions": 75,
+   "full_right": 70,
+   "file_only_right": 63,
+   "only_full": 8,
+   "only_file_only": 1,
+   "p": 0.0390625,
+   "confidence_change": -1.28
+  }
+ }
+}
